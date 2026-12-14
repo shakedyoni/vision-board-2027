@@ -98,7 +98,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .selz button{width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45)}
 .selz button:disabled{opacity:.35}
 .selz svg{width:18px;height:18px}
-.sig-ig{right:auto;left:4%}
+.sig-ig{right:auto;left:4%;opacity:.5}
+#reveal .ccc{flex:none;margin-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+#reveal .ov-actions .link{padding-block:4px}
+/* empty name field: the frame breathes so it reads as "type here" */
+.name-input:placeholder-shown{animation:nameBreath 1.6s ease-in-out infinite}
+@keyframes nameBreath{0%,100%{border-color:rgba(243,241,236,.35)}50%{border-color:rgba(243,241,236,1)}}
+@media (prefers-reduced-motion: reduce){.name-input:placeholder-shown{animation:none}}
 .sig{position:absolute;right:4%;bottom:2.2%;font-family:var(--display);font-style:italic;pointer-events:none;opacity:.85}
 .stage-hint span{display:block;text-wrap:balance}
 .stage-hint{position:absolute;inset:auto 7% 40% 7%;text-align:center;direction:rtl;font-size:14px;line-height:1.6;color:var(--mute);pointer-events:none;transition:opacity .3s}
@@ -173,7 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .overlay.on{opacity:1;pointer-events:auto}
 .hang{position:relative;margin-top:22px;flex:none}
-.hang img{display:block;height:min(58vh,560px);width:auto;max-width:100%;aspect-ratio:9/16;box-shadow:0 30px 60px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.hang img{display:block;height:min(50vh,560px);width:auto;max-width:100%;aspect-ratio:9/16;box-shadow:0 30px 60px rgba(0,0,0,.6);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 .hang .tape{position:absolute;top:-16px;left:50%;width:96px;height:30px;margin-left:-48px;background:rgba(236,228,206,.82);transform:rotate(-3deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .overlay.on .hang{animation:hang 1.1s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 0}
 @keyframes hang{0%{transform:translateY(-60px) rotate(-7deg);opacity:0}40%{opacity:1}70%{transform:rotate(2.4deg)}100%{transform:rotate(.8deg)}}
@@ -292,10 +298,9 @@ body:has(#s-splash.on) .vignette{opacity:0}
   <form class="name-body" id="name-form" autocomplete="off">
     <h1 class="headline en">What’s your<br><em>name?</em></h1>
     <label class="vh" for="name-input">השם שלך</label>
-    <input class="name-input" id="name-input" dir="auto" maxlength="24" enterkeyhint="go">
+    <input class="name-input" id="name-input" dir="auto" maxlength="24" enterkeyhint="go" placeholder=" ">
     <p class="lede">השם יופיע כחתימה קטנה בפינת הלוח. בלי הרשמה ובלי חשבון.</p>
     <button class="cta en" type="submit">Create</button>
-    <a class="ccc en" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">JOIN THE C.C.C</a>
   </form>
 </section>
 
@@ -353,6 +358,7 @@ body:has(#s-splash.on) .vignette{opacity:0}
     <button class="pill ghost" id="to-story">לסטורי באינסטגרם</button>
     <button class="link" id="reveal-next">המשך</button>
   </div>
+  <a class="ccc en" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">JOIN THE C.C.C</a>
 </div>
 
 <div class="overlay" id="viewer" role="dialog" aria-label="Board">
@@ -793,7 +799,7 @@ function renderBoard(canvas, board, opts={}){
   const W=canvas.width, H=canvas.height, x=canvas.getContext('2d'), k=W/BW;
   paintBg(x,W,H,board.bg, 11);
   [...board.items].sort((a,b)=>a.z-b.z).forEach(it => { if (it.k==='frame' && !opts.frames) return; drawItem(x,it,it.bmp||bmpFor(it),k); });
-  if (opts.name){ x.save(); x.font=`italic ${Math.round(34*k)}px "Instrument Serif", serif`; x.textAlign='right'; x.fillStyle=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; x.fillText(`${opts.name} · 2027`, W-44*k, H-46*k); x.textAlign='left'; x.fillText('@yoni_shaked_4', 44*k, H-46*k); x.restore(); }
+  if (opts.name){ x.save(); x.font=`italic ${Math.round(34*k)}px "Instrument Serif", serif`; x.textAlign='right'; x.fillStyle=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; x.fillText(`${opts.name} · 2027`, W-44*k, H-46*k); x.textAlign='left'; x.globalAlpha=.5; x.fillText('@yoni_shaked_4', 44*k, H-46*k); x.restore(); }
   return canvas;
 }
 
@@ -959,7 +965,7 @@ $('#to-explore').onclick = ()=>show('explore');
 $('#explore-back').onclick = ()=>show(board.items.length? 'create' : 'splash');
 $('#explore-create').onclick = ()=>{ pendingTemplate=null; userName? enterCreate(false) : goName(); };
 $('#name-back').onclick = ()=>show('splash');
-function goName(){ $('#name-input').value=userName; show('name'); setTimeout(()=>{ try{$('#name-input').focus({preventScroll:true})}catch(e){} },450); }
+function goName(){ const i=$('#name-input'); i.value=userName; try{ i.focus({preventScroll:true}); }catch(e){} show('name'); setTimeout(()=>{ try{ i.focus({preventScroll:true}); }catch(e){} },450); }
 $('#name-form').addEventListener('submit', e=>{ e.preventDefault(); const v=$('#name-input').value.trim().slice(0,24); if(!v){ toast('רק שם, ומתחילים'); return; } userName=v; store.set('vb-name',v); $('#name-input').blur(); enterCreate(true); });
 
 /* ---------- editor ---------- */
