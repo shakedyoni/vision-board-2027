@@ -98,6 +98,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .selz button{width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45)}
 .selz button:disabled{opacity:.35}
 .selz svg{width:18px;height:18px}
+.sig-ig{right:auto;left:4%}
 .sig{position:absolute;right:4%;bottom:2.2%;font-family:var(--display);font-style:italic;pointer-events:none;opacity:.85}
 .stage-hint span{display:block;text-wrap:balance}
 .stage-hint{position:absolute;inset:auto 7% 40% 7%;text-align:center;direction:rtl;font-size:14px;line-height:1.6;color:var(--mute);pointer-events:none;transition:opacity .3s}
@@ -291,7 +292,7 @@ body:has(#s-splash.on) .vignette{opacity:0}
   <form class="name-body" id="name-form" autocomplete="off">
     <h1 class="headline en">What’s your<br><em>name?</em></h1>
     <label class="vh" for="name-input">השם שלך</label>
-    <input class="name-input" id="name-input" dir="auto" maxlength="24" placeholder="השם שלך" enterkeyhint="go">
+    <input class="name-input" id="name-input" dir="auto" maxlength="24" enterkeyhint="go">
     <p class="lede">השם יופיע כחתימה קטנה בפינת הלוח. בלי הרשמה ובלי חשבון.</p>
     <button class="cta en" type="submit">Create</button>
     <a class="ccc en" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">JOIN THE C.C.C</a>
@@ -309,6 +310,7 @@ body:has(#s-splash.on) .vignette{opacity:0}
       <canvas class="draw" id="draw"></canvas>
       <div class="stage-hint" id="stage-hint"><span>בחרו חומרים מהשורה למטה.</span><span>גוררים כדי להזיז, צובטים כדי להגדיל ולסובב.</span><span>נגיעה בוחרת גזיר.</span><span>לחיצה ארוכה מעלה אותו למעלה.</span></div>
       <div class="sig" id="sig"></div>
+      <div class="sig sig-ig en" id="sig-ig">@yoni_shaked_4</div>
       <div class="selz" id="selz" hidden><button id="z-back" aria-label="שכבה אחורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button><button id="z-fwd" aria-label="שכבה קדימה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
       <button class="selx" id="selx" hidden aria-label="מחיקת הגזיר"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="greet" id="greet"><p id="greet-text"></p></div>
@@ -791,7 +793,7 @@ function renderBoard(canvas, board, opts={}){
   const W=canvas.width, H=canvas.height, x=canvas.getContext('2d'), k=W/BW;
   paintBg(x,W,H,board.bg, 11);
   [...board.items].sort((a,b)=>a.z-b.z).forEach(it => { if (it.k==='frame' && !opts.frames) return; drawItem(x,it,it.bmp||bmpFor(it),k); });
-  if (opts.name){ x.save(); x.font=`italic ${Math.round(34*k)}px "Instrument Serif", serif`; x.textAlign='right'; x.fillStyle=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; x.fillText(`${opts.name} · 2027`, W-44*k, H-46*k); x.restore(); }
+  if (opts.name){ x.save(); x.font=`italic ${Math.round(34*k)}px "Instrument Serif", serif`; x.textAlign='right'; x.fillStyle=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; x.fillText(`${opts.name} · 2027`, W-44*k, H-46*k); x.textAlign='left'; x.fillText('@yoni_shaked_4', 44*k, H-46*k); x.restore(); }
   return canvas;
 }
 
@@ -973,7 +975,7 @@ function layoutStage(){
   const d=Math.min(devicePixelRatio||1,2); stageBg.width=Math.round(w*d); stageBg.height=Math.round(h*d); paintBg(stageBg.getContext('2d'),stageBg.width,stageBg.height,board.bg,11);
   board.items.forEach(place); updateSig();
 }
-function updateSig(){ const s=$('#sig'); s.textContent = userName? `${userName} · 2027` : ''; s.style.fontSize=(34*K)+'px'; s.style.color=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; }
+function updateSig(){ const col=(board.bg==='paper'||board.bg==='news')?'rgba(14,14,14,.75)':'rgba(255,255,255,.85)'; const s=$('#sig'); s.textContent = userName? `${userName} · 2027` : ''; [s,$('#sig-ig')].forEach(e=>{ e.style.fontSize=(34*K)+'px'; e.style.color=col; }); }
 function place(it){ const el=it.el; el.style.width=it.bmp.w*K+'px'; el.style.height=it.bmp.h*K+'px'; el.style.transform=`translate(${it.x*K-it.bmp.w*K/2}px,${it.y*K-it.bmp.h*K/2}px) rotate(${it.r}rad) scale(${it.s})`; el.style.setProperty('--s', it.s); el.style.zIndex=it.z; if(it===selected) placeSelX(); }
 function placeSelX(){
   if (!selected){ selx.hidden=true; selz.hidden=true; return; } const it=selected, hw=it.bmp.w/2*it.s, hh=it.bmp.h/2*it.s, c=Math.cos(it.r), s=Math.sin(it.r);
