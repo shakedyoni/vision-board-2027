@@ -98,9 +98,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .selz button{width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.45)}
 .selz button:disabled{opacity:.35}
 .selz svg{width:18px;height:18px}
-.sig-ig{right:auto;left:4%;opacity:.3}
+#sig-ig{right:auto;left:4%;opacity:.3}
 #m-ccc .pill{text-decoration:none;display:grid;place-items:center}
 #m-ccc .link{align-self:center}
+#m-ccc .card p{margin:0;text-align:center;text-wrap:pretty}
+#m-ccc .card{gap:20px}
 #reveal .ov-actions .link{padding-block:4px}
 /* empty name field: the frame breathes so it reads as "type here" */
 .name-input:placeholder-shown{animation:nameBreath 1.6s ease-in-out infinite}
@@ -377,11 +379,10 @@ body:has(#s-splash.on) .vignette{opacity:0}
     <button class="link" data-close>סגירה</button>
   </div>
 </div>
-<div class="modal" id="m-ccc" role="dialog" aria-labelledby="ccc-title">
+<div class="modal" id="m-ccc" role="dialog" aria-label="JOIN THE C.C.C">
   <div class="card">
-    <h3 id="ccc-title" class="en">JOIN THE C.C.C</h3>
-    <p>אהבתם? בערוץ C.C.C שלי באינסטגרם יש עוד דברים כאלה: יצירה, השראה וכלים קטנים כמו הלוח הזה.</p>
-    <a class="pill en" id="ccc-join" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">Join</a>
+    <a class="pill en" id="ccc-join" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">JOIN THE C.C.C</a>
+    <p>הצטרפו לקהילה, בית לאנשים סקרנים ויצירתיים, עם תוכן מקורי שנאצר בקפידה מעולמות האמנות, האופנה, העיצוב והמרקטינג.</p>
     <button class="link" id="ccc-skip">דלג</button>
   </div>
 </div>
