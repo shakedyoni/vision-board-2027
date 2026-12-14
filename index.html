@@ -99,7 +99,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .selz button:disabled{opacity:.35}
 .selz svg{width:18px;height:18px}
 .sig-ig{right:auto;left:4%;opacity:.3}
-#reveal .ccc{flex:none;margin-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+#m-ccc .pill{text-decoration:none;display:grid;place-items:center}
+#m-ccc .link{align-self:center}
 #reveal .ov-actions .link{padding-block:4px}
 /* empty name field: the frame breathes so it reads as "type here" */
 .name-input:placeholder-shown{animation:nameBreath 1.6s ease-in-out infinite}
@@ -190,7 +191,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s;
   padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .modal.on{opacity:1;pointer-events:auto}
-#m-what{place-items:center}
+#m-what,#m-ccc{place-items:center}
 /* message rhythm: 32px between blocks (title, intro, steps, button, close), 20px between steps, 36px top/bottom padding.
    Line boxes are trimmed to the letters (text-box) so the gaps measure from ink to ink, not from invisible leading. */
 #m-what .card{padding:36px 24px;gap:32px}
@@ -358,7 +359,6 @@ body:has(#s-splash.on) .vignette{opacity:0}
     <button class="pill ghost" id="to-story">לסטורי באינסטגרם</button>
     <button class="link" id="reveal-next">המשך</button>
   </div>
-  <a class="ccc en" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">JOIN THE C.C.C</a>
 </div>
 
 <div class="overlay" id="viewer" role="dialog" aria-label="Board">
@@ -375,6 +375,14 @@ body:has(#s-splash.on) .vignette{opacity:0}
     <ol><li>בוחרים מילים שמדברות אליכם.</li><li>מוסיפים תמונות מהגלריה או מפינטרסט.</li><li>גוזרים, מדביקים ומסדרים את הלוח.</li><li>שומרים, שמים מסך, ומניפסטינג!</li></ol>
     <button class="cta en" id="what-start">Start</button>
     <button class="link" data-close>סגירה</button>
+  </div>
+</div>
+<div class="modal" id="m-ccc" role="dialog" aria-labelledby="ccc-title">
+  <div class="card">
+    <h3 id="ccc-title" class="en">JOIN THE C.C.C</h3>
+    <p>אהבתם? בערוץ C.C.C שלי באינסטגרם יש עוד דברים כאלה: יצירה, השראה וכלים קטנים כמו הלוח הזה.</p>
+    <a class="pill en" id="ccc-join" href="https://www.instagram.com/channel/AbZgoHq5zj6rqE6C/" target="_blank" rel="noopener">Join</a>
+    <button class="link" id="ccc-skip">דלג</button>
   </div>
 </div>
 <div class="modal" id="m-share" role="dialog" aria-labelledby="share-title">
@@ -1202,8 +1210,12 @@ $('#done').onclick = async ()=>{
   if (lastExport) URL.revokeObjectURL(lastExport.url);
   lastExport={blob, url:URL.createObjectURL(blob), thumb:t};
   $('#reveal-img').src=lastExport.url; $('#reveal-hint').textContent=(userName? userName+', ' : '')+'שמרו את הלוח לגלריה או העלו אותו ישר לסטורי.';
-  const ov=$('#reveal'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on');
+  openModal('#m-ccc');
 };
+// the C.C.C message comes first; join or skip, then the board is revealed
+function showReveal(){ closeModal('#m-ccc'); const ov=$('#reveal'); ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on'); }
+$('#ccc-skip').onclick=showReveal; $('#ccc-join').addEventListener('click',()=>setTimeout(showReveal,300));
+$('#m-ccc').addEventListener('click',e=>{ if(e.target===e.currentTarget) showReveal(); });
 let downloadsApi=null, dbApi=null, userApi=null;
 // Instagram / Facebook in-app browsers: suggest opening in the phone's own browser
 const IN_APP = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) && !window.claude;
